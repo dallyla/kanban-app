@@ -1,12 +1,16 @@
+import { useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
+import FeedbackModal from '../FeedbackModal';
 
 export default function Sidebar({ currentPage, onNavigate, onClose }) {
   const { theme, toggleTheme } = useTheme();
+  const [showFeedback, setShowFeedback] = useState(false);
   const today = new Date().toLocaleDateString('en-US', {
     weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
   });
 
   return (
+    <>
     <aside className="sidebar">
       <div className="sidebar-header">
         <div className="sidebar-logo">
@@ -44,6 +48,12 @@ export default function Sidebar({ currentPage, onNavigate, onClose }) {
 
       <div className="sidebar-footer">
         <div className="sidebar-date">{today}</div>
+        <button className="theme-toggle" onClick={() => setShowFeedback(true)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Feedback
+        </button>
         <button className="theme-toggle" onClick={toggleTheme}>
           {theme === 'light' ? (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -66,5 +76,7 @@ export default function Sidebar({ currentPage, onNavigate, onClose }) {
         </button>
       </div>
     </aside>
+    {showFeedback && <FeedbackModal onClose={() => setShowFeedback(false)} />}
+    </>
   );
 }
